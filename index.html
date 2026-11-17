@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <title>Frontend</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Frontend, beranda">Frontend<span>.</span></a>
+      <nav aria-label="Navigasi utama">
+        <a href="#home">Beranda</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">HTML · CSS · JavaScript</p>
+        <h1 id="hero-title">Mulai bangun sesuatu yang <span>hebat.</span></h1>
+        <p class="hero-copy">Kerangka frontend sederhana yang siap kamu kembangkan sesuai kebutuhan proyek.</p>
+        <a class="button" href="#tentang">Jelajahi proyek <span aria-hidden="true">→</span></a>
+        <div class="hero-mark" aria-hidden="true">&lt;/&gt;</div>
+      </section>
+
+      <section class="about" id="tentang" aria-labelledby="about-title">
+        <div>
+          <p class="eyebrow">Titik awal</p>
+          <h2 id="about-title">Sederhana, rapi, dan mudah dikembangkan.</h2>
+        </div>
+        <p>Gunakan struktur ini untuk mulai membuat halaman. Semua interaksi dan tampilan dibangun dengan teknologi web dasar.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Frontend</span>
+      <span>© <span id="year"></span></span>
+    </footer>
+  </body>
+</html>
