@@ -95,3 +95,16 @@ Tiga baris pertama (Prompt, Dipakai, Diubah) tetap ada karena itu format wajib.
 ## Entri
 
 <!-- Tambahkan entri baru di bawah garis ini, paling bawah = paling baru -->
+
+## README repo GitHub
+- Penulis: Afrel Z.M.
+- Tools AI: Claude Code (Sonnet 5.5)
+- Tanggal: 24/11/2026
+- Alur: Revisi
+- Kondisi sebelum: README.md masih kosong (hanya dibuat saat membuat struktur folder)
+- Prompt: “Buatkan README untuk repo GitHub, isi dengan scope, struktur, dan perkiraan output.”
+- Dipakai: seluruh isi README.md, disusun dari Instruction/PLAN.md (halaman, struktur folder, kontrak data, aturan akses)
+- Diubah: belum ada
+- Hasil: README berisi tujuan dan scope, tabel halaman, struktur folder, perkiraan hasil tiap halaman, kontrak data Firestore, cara menjalankan, dan tim
+- Pengujian: belum ada (hanya teks, tidak dijalankan); isi dicocokkan dengan PLAN.md, tabel tim masih usulan dari PLAN §12
+- Bisa dijelaskan: belum — perlu dibaca dan dikonfirmasi Afrel
