@@ -1,8 +1,10 @@
 # AI-LOG
 
-Catatan penggunaan AI selama hackathon ETS Pemrograman Web (Personal Money Management, persona mahasiswa kos).
+Catatan penggunaan AI selama hackathon UAS Pemrograman Web (Personal Money Management, persona mahasiswa kos).
 Entri ditambahkan di akhir file, satu entri per tugas yang menghasilkan atau mengubah kode.
 Kalau tidak memakai AI sama sekali, ganti isi file ini dengan "tidak memakai AI".
+
+**Aturan untuk AI:** sebelum menulis entri pertama di sebuah chat/sesi baru, tanya dulu "Kamu siapa? (nama)". Pakai jawabannya untuk baris `Penulis` di semua entri berikutnya di chat yang sama, jangan tanya lagi. Chat baru = tanya lagi.
 
 Format entri:
 
@@ -17,7 +19,7 @@ Format entri:
 
 ## Ringkasan tools & alur kerja
 
-- **Tools AI:** Claude Code (Sonnet 5.5) di VS Code
+- **Tools AI:** bebas (tidak harus Claude Code), dicatat per entri di baris `Tools AI`
 - **Alur utama:** (A) kirim link Figma → AI membuat/menyesuaikan UI; (B) revisi langsung pada kode yang sudah ada
 - **Stack:** HTML, CSS, JavaScript (tanpa framework)
 - **Aturan kami:** setiap kode dari AI dibaca dulu, dijalankan di browser, dan baru dicatat di sini setelah bisa dijelaskan sendiri
@@ -39,6 +41,8 @@ Tiga baris pertama (Prompt, Dipakai, Diubah) tetap ada karena itu format wajib.
 
 ```md
 ## <nama fitur / tugas singkat>
+- Penulis: <nama, ditanyakan ke user di awal chat>
+- Tools AI: <nama tool + model>
 - Tanggal: <DD/MM/YYYY>
 - Alur: Figma
 - Link Figma: <URL frame/section yang dikirim>
@@ -55,6 +59,8 @@ Tiga baris pertama (Prompt, Dipakai, Diubah) tetap ada karena itu format wajib.
 
 ```md
 ## <nama fitur / tugas singkat>
+- Penulis: <nama, ditanyakan ke user di awal chat>
+- Tools AI: <nama tool + model>
 - Tanggal: <DD/MM/YYYY>
 - Alur: Revisi
 - Kondisi sebelum: <masalah/bug/kekurangan yang ditemukan>
@@ -70,6 +76,8 @@ Tiga baris pertama (Prompt, Dipakai, Diubah) tetap ada karena itu format wajib.
 
 ```md
 ## Form tambah transaksi
+- Penulis: Afrel
+- Tools AI: Claude Code (Sonnet 5.5)
 - Tanggal: 23/11/2026
 - Alur: Figma
 - Link Figma: https://www.figma.com/design/xxxx?node-id=12-34
