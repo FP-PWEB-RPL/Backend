@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><title>Tes Auth</title></head>
+<body>
+  <h1>Tes Login Owner</h1>
+  <input id="email" type="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <button id="login">Login</button>
+  <button id="logout">Logout</button>
+  <p id="status">Memeriksa status...</p>
+
+  <script type="module">
+    import { loginOwner, logoutOwner, watchAuth, pesanError } from "./auth.js";
+
+    const status = document.getElementById("status");
+
+    document.getElementById("login").onclick = async () => {
+      try {
+        await loginOwner(
+          document.getElementById("email").value,
+          document.getElementById("password").value
+        );
+      } catch (err) {
+        status.textContent = pesanError(err.code);
+      }
+    };
+
+    document.getElementById("logout").onclick = () => logoutOwner();
+
+    watchAuth((user) => {
+      status.textContent = user
+        ? "Login sebagai " + user.email + " (UID: " + user.uid + ")"
+        : "Belum login";
+    });
+  </script>
+</body>
+</html>
