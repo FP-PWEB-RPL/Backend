@@ -1,18 +1,28 @@
-rules_version='2'
-
+rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      // This rule allows anyone with your database reference to view, edit,
-      // and delete all data in your database. It is useful for getting
-      // started, but it is configured to expire after 30 days because it
-      // leaves your app open to attackers. At that time, all client
-      // requests to your database will be denied.
-      //
-      // Make sure to write security rules for your app before that time, or
-      // else all client requests to your database will be denied until you
-      // update your rules.
-      allow read, write: if request.time < timestamp.date(2026, 12, 27);
+
+    function isOwner() {
+      return request.auth != null && request.auth.uid == "I5PJjzdNI5gaDebqXgDKX3j7QLy1";
+    }
+
+    function validMenu() {
+    let d = request.resource.data;
+    return d.name is string && d.name.size() > 0 && d.name.size() <= 100
+        && d.price is number && d.price > 0
+        && d.category in ['kopi', 'nonkopi', 'roti'];
+    }
+
+    // Menu: siapa saja boleh baca, hanya owner boleh ubah
+    match /menus/{menuId} {
+      allow read: if true;
+      allow create, update: if isOwner() && validMenu();
+      allow delete: if isOwner();
+    }
+
+    // Transaksi: hanya owner
+    match /transactions/{transId} {
+      allow read, write: if isOwner();
     }
   }
 }
