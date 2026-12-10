@@ -99,3 +99,28 @@
 - Hasil: Setiap transaksi disimpan sebagai satu dokumen di `transactions` dengan nama dan harga item yang disalin, sehingga riwayat tidak berubah saat harga menu diubah
 - Pengujian: Belum dijalankan di browser; perlu dicek dokumen muncul di Firestore, total sesuai, dan harga lama tetap setelah harga menu diubah
 - Bisa dijelaskan: belum — Simpan mengirim item (menuId, nama, harga, jumlah) dan metode bayar ke Firestore, lalu rules memastikan hanya owner dengan data valid yang bisa menulis
+## Dashboard membaca transaksi dari Firestore (BE-05)
+- Penulis: Muhammad Hisyam
+- Tools AI: Claude (claude.ai chat, Sonnet 5.5) & Gemini
+- Tanggal: 11/12/2026
+- Alur: Revisi
+- Kondisi sebelum: `js/pages/dashboard.js` masih mengambil riwayat transaksi dari `js/data/dummy-transactions.js` sehingga nominal pemasukan, rasio QRIS/Tunai, grafik, dan daftar transaksi terbaru belum mencerminkan transaksi asli dari kasir
+- Prompt: “Tambahkan fungsi getTransactions di transaction-service.js untuk mengambil riwayat transaksi owner dari Firestore, lalu ganti sumber data di dashboard.js dari dummy-transactions.js ke Firestore.”
+- Dipakai: `getTransactions` di `js/services/transaction-service.js`; pemanggilan `await getTransactions()` dan penyesuaian fungsi render di `js/pages/dashboard.js`
+- Diubah: `getTransactions` mengurutkan dokumen `transactions` berdasarkan `createdAt` terbaru, memetakan field `method` menjadi `paymentMethod` agar cocok dengan struktur komponen UI frontend, serta mengonversi Firestore `Timestamp` ke objek `Date` JavaScript. Di `dashboard.js`, proses muat data dijadikan `async` setelah verifikasi `requireLogin()`
+- Hasil: Seluruh ringkasan penjualan, perbandingan QRIS vs Tunai, grafik pemasukan, dan riwayat transaksi terbaru di dashboard dihitung langsung dari data Firestore
+- Pengujian: Transaksi yang disimpan lewat halaman kasir langsung tampil dan terakumulasi di dashboard setelah halaman dimuat ulang
+- Bisa dijelaskan: ya — `getTransactions` mengambil dokumen dari collection `transactions` menggunakan `getDocs` dengan `query` terurut berdasarkan `createdAt`, lalu `dashboard.js` menghitung agregasi pemasukan dari array hasil tersebut
+
+## Pengujian simpan transaksi kasir dan sinkronisasi deploy (BE-04, BE-05, BE-07)
+- Penulis: Muhammad Hisyam
+- Tools AI: Gemini
+- Tanggal: 11/12/2026
+- Alur: Revisi
+- Kondisi sebelum: Implementasi `BE-04` dan `BE-05` belum teruji menyeluruh di versi live (`roengpi-cfc74.web.app`), serta terdapat konflik merge pada `js/services/menu-service.js` saat menyatukan branch `be-transaksi-dashboard` dengan `main`
+- Prompt: “Bantu selesaikan konflik merge menu-service.js dengan branch main, pastikan kasir.js memakai menu-service.js dan transaction-service.js, lalu sinkronkan salinan Frontend ke Backend/public dan deploy ke Firebase Hosting.”
+- Dipakai: versi `Incoming` (`main`) pada `js/services/menu-service.js` agar parameter `menuId` tetap kompatibel dengan `menu-edit.js` dan `homepage.js`; `js/pages/kasir.js` dengan `getMenus()` dan `saveTransaction()`; perintah salin ke `Backend/public` (tanpa menyertakan folder `.git`) dan `firebase deploy --only hosting`
+- Diubah: Konflik merge diselesaikan dengan mempertahankan fungsi CRUD menu dari `main` sambil menghubungkan `kasir.js` ke `saveTransaction()`. Folder `Backend/public` dibersihkan dan diisi ulang dari `Frontend` terbaru sebelum proses deploy agar versi hosting identik dengan kode lokal
+- Hasil: Alur lengkap dari login owner, pemilihan menu dari Firestore, penyimpanan transaksi kasir (QRIS/Tunai), hingga rekap di dashboard berjalan normal pada domain produksi `roengpi-cfc74.web.app`
+- Pengujian: Diuji langsung pada `roengpi-cfc74.web.app` (perangkat mobile dan desktop setelah hard reload): pesanan berhasil disimpan ke collection `transactions` dan nominalnya langsung muncul di halaman Dashboard
+- Bisa dijelaskan: ya — setelah merge dengan `main`, kode di `Frontend` disalin bersih ke `Backend/public` dan diunggah lewat `firebase deploy --only hosting` sehingga layanan autentikasi, pembacaan menu, dan pencatatan transaksi berjalan penuh di server produksi
